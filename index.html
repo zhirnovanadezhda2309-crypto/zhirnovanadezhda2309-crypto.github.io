@@ -1,1 +1,515 @@
 
+```html
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Надежда Гамиловская — Поддерживающие консультации и тренировки</title>
+    <meta name="description" content="Надежда Гамиловская — поддерживающие консультации и индивидуальные тренировки онлайн и в Выборге. Педагог, мастер спорта, магистр АФК и социальной работы.">
+
+    <!-- Подключение шрифтов Google Fonts: Lora (заголовки) и Inter (основной текст) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDeep: '#184A42',
+                        emeraldDark: '#113630',
+                        cream: '#F7F6F2',
+                        graphite: '#1F2625',
+                        muted: '#525E5C',
+                        gold: '#B8965A',
+                        goldLight: '#F3ECE0',
+                    },
+                    fontFamily: {
+                        serif: ['Lora', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-graphite font-sans antialiased selection:bg-emeraldDeep selection:text-white overflow-x-hidden">
+
+    <!-- Липкая шапка сайта -->
+    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-emeraldDeep/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Имя / Логотип -->
+                <a href="#" class="font-serif text-lg sm:text-xl font-semibold text-emeraldDeep tracking-tight hover:text-emeraldDark transition-colors">
+                    Надежда Гамиловская
+                </a>
+
+                <!-- Навигация для компьютеров -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-muted">
+                    <a href="#services" class="hover:text-emeraldDeep transition-colors">Услуги</a>
+                    <a href="#about" class="hover:text-emeraldDeep transition-colors">Обо мне</a>
+                    <a href="#process" class="hover:text-emeraldDeep transition-colors">Как проходит встреча</a>
+                    <a href="#contacts" class="hover:text-emeraldDeep transition-colors">Контакты</a>
+                </nav>
+
+                <!-- Кнопка записи и мобильное меню -->
+                <div class="flex items-center gap-3">
+                    <a href="https://max.ru/u/f9LHodD0cOLuKzXqMiw74FDirnuK4N28sRbP9_f0IHB-dylyeFyWf_3kYOo"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-emeraldDeep text-white text-sm font-medium hover:bg-emeraldDark transition-all shadow-sm">
+                        Записаться
+                    </a>
+
+                    <!-- Кнопка открытия меню на мобильном -->
+                    <button id="mobile-menu-btn"
+                            type="button"
+                            aria-label="Открыть меню"
+                            class="md:hidden p-2 rounded-xl text-emeraldDeep hover:bg-emeraldDeep/10 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Выпадающее мобильное меню -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-emeraldDeep/10 px-4 pt-2 pb-4 space-y-1 shadow-sm">
+            <a href="#services" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-graphite hover:bg-cream hover:text-emeraldDeep">Услуги</a>
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-graphite hover:bg-cream hover:text-emeraldDeep">Обо мне</a>
+            <a href="#process" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-graphite hover:bg-cream hover:text-emeraldDeep">Как проходит встреча</a>
+            <a href="#contacts" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-graphite hover:bg-cream hover:text-emeraldDeep">Контакты</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Первый экран (Hero) -->
+        <section class="pt-10 pb-16 sm:pt-16 sm:pb-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Блок под фото (сверху на мобильных, справа на десктопе) -->
+                    <div class="lg:col-span-5 lg:order-2 flex justify-center">
+                        <div class="relative w-full max-w-sm sm:max-w-md aspect-[4/5] rounded-3xl overflow-hidden bg-emeraldDeep shadow-xl ring-1 ring-emeraldDeep/15">
+                            <!-- Основное фото: положите файл photo.jpg рядом с index.html -->
+                            <img id="portrait-img"
+                                 src="photo.jpg"
+                                 alt="Надежда Гамиловская"
+                                 class="w-full h-full object-cover object-top">
+
+                            <!-- Запасной блок с монограммой, если photo.jpg ещё не добавлен -->
+                            <div id="portrait-fallback"
+                                 class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-emeraldDeep to-emeraldDark text-white">
+                                <div class="w-28 h-28 rounded-full border-2 border-gold/70 flex items-center justify-center mb-5 bg-white/5">
+                                    <span class="font-serif text-4xl font-semibold tracking-wider text-goldLight">НГ</span>
+                                </div>
+                                <p class="font-serif text-xl text-white/95">Надежда Гамиловская</p>
+                                <p class="text-xs text-white/60 mt-2 max-w-[220px]">
+                                    Чтобы отобразилось ваше фото, сохраните его рядом с этим файлом под именем <span class="text-goldLight font-medium">photo.jpg</span>
+                                </p>
+                            </div>
+
+                            <!-- Деликатная золотая рамка внутри -->
+                            <div class="pointer-events-none absolute inset-3 rounded-2xl border border-gold/30"></div>
+                        </div>
+                    </div>
+
+                    <!-- Текстовый блок (слева на десктопе) -->
+                    <div class="lg:col-span-7 lg:order-1 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-gold/40 text-emeraldDeep text-xs sm:text-sm font-medium shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-gold"></span>
+                            Выборг и онлайн
+                        </div>
+
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-semibold text-graphite leading-tight tracking-tight">
+                            Надежда Гамиловская
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            Поддерживающие консультации и индивидуальные тренировки. Педагог в третьем поколении, мастер спорта, управленец и мама тройняшек. Соединяю спорт, образование и психологию, чтобы знания работали на людей.
+                        </p>
+
+                        <!-- Две кнопки связи -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 pt-2">
+                            <a href="https://max.ru/u/f9LHodD0cOLuKzXqMiw74FDirnuK4N28sRbP9_f0IHB-dylyeFyWf_3kYOo"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-emeraldDeep text-white font-medium hover:bg-emeraldDark transition-all shadow-md hover:shadow-lg">
+                                <span>Записаться в МАХ</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                </svg>
+                            </a>
+
+                            <a href="https://vk.ru/gamilovskayasvami"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-white text-emeraldDeep font-medium border border-emeraldDeep/25 hover:border-emeraldDeep hover:bg-emeraldDeep/5 transition-all">
+                                <span>Написать ВКонтакте</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок «Услуги и стоимость» -->
+        <section id="services" class="py-16 sm:py-24 bg-white border-y border-emeraldDeep/10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-gold">Форматы работы</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-graphite mt-2">
+                        Услуги и стоимость
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                    
+                    <!-- Карточка 1: Поддерживающая консультация -->
+                    <div class="flex flex-col justify-between p-6 sm:p-8 rounded-3xl bg-cream border border-emeraldDeep/10 hover:border-gold/50 transition-all shadow-sm hover:shadow-md">
+                        <div>
+                            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+                                <span class="inline-block px-3 py-1 rounded-full bg-white text-xs font-medium text-emeraldDeep border border-emeraldDeep/10">
+                                    Онлайн · 50–60 минут
+                                </span>
+                                <span class="font-serif text-2xl sm:text-3xl font-semibold text-emeraldDeep">
+                                    2 000 ₽
+                                </span>
+                            </div>
+
+                            <h3 class="font-serif text-2xl font-semibold text-graphite mb-3">
+                                Поддерживающая консультация
+                            </h3>
+
+                            <p class="text-muted text-sm sm:text-base leading-relaxed mb-6">
+                                Спокойный, конфиденциальный разговор без оценок и готовых штампов. Помогу разложить сложную ситуацию по полочкам, справиться с выгоранием и напряжением, найти внутреннюю опору и наметить реальный следующий шаг.
+                            </p>
+
+                            <ul class="space-y-3 text-sm sm:text-base text-graphite mb-8">
+                                <li class="flex items-start gap-3">
+                                    <span class="mt-1.5 w-2 h-2 rounded-full bg-gold shrink-0"></span>
+                                    <span>Рабочие конфликты и выгорание</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="mt-1.5 w-2 h-2 rounded-full bg-gold shrink-0"></span>
+                                    <span>Поиск опоры в период перемен</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="mt-1.5 w-2 h-2 rounded-full bg-gold shrink-0"></span>
+                                    <span>Бережная структура разговора</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <a href="https://max.ru/u/f9LHodD0cOLuKzXqMiw74FDirnuK4N28sRbP9_f0IHB-dylyeFyWf_3kYOo"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-2xl bg-emeraldDeep text-white text-sm sm:text-base font-medium hover:bg-emeraldDark transition-colors">
+                            Записаться на консультацию в МАХ
+                        </a>
+                    </div>
+
+                    <!-- Карточка 2: Индивидуальная тренировка -->
+                    <div class="flex flex-col justify-between p-6 sm:p-8 rounded-3xl bg-cream border border-emeraldDeep/10 hover:border-gold/50 transition-all shadow-sm hover:shadow-md">
+                        <div>
+                            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+                                <span class="inline-block px-3 py-1 rounded-full bg-white text-xs font-medium text-emeraldDeep border border-emeraldDeep/10">
+                                    Онлайн или по договорённости в Выборге
+                                </span>
+                                <span class="font-serif text-2xl sm:text-3xl font-semibold text-emeraldDeep">
+                                    2 000 ₽
+                                </span>
+                            </div>
+
+                            <h3 class="font-serif text-2xl font-semibold text-graphite mb-3">
+                                Индивидуальная тренировка
+                            </h3>
+
+                            <p class="text-muted text-sm sm:text-base leading-relaxed mb-6">
+                                Бережная работа с телом, тонусом, выносливостью и восстановлением. Строю нагрузку с опорой на спортивный опыт мастера спорта и образование по адаптивной физической культуре.
+                            </p>
+
+                            <ul class="space-y-3 text-sm sm:text-base text-graphite mb-8">
+                                <li class="flex items-start gap-3">
+                                    <span class="mt-1.5 w-2 h-2 rounded-full bg-gold shrink-0"></span>
+                                    <span>Адаптивный и безопасный подход</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="mt-1.5 w-2 h-2 rounded-full bg-gold shrink-0"></span>
+                                    <span>Восстановление энергии через движение</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="mt-1.5 w-2 h-2 rounded-full bg-gold shrink-0"></span>
+                                    <span>Под ваш ритм и уровень подготовки</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <a href="https://max.ru/u/f9LHodD0cOLuKzXqMiw74FDirnuK4N28sRbP9_f0IHB-dylyeFyWf_3kYOo"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-2xl bg-emeraldDeep text-white text-sm sm:text-base font-medium hover:bg-emeraldDark transition-colors">
+                            Записаться на тренировку в МАХ
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- Сноска о границах формата -->
+                <div class="mt-8 p-4 sm:p-5 rounded-2xl bg-goldLight/60 border border-gold/25 text-xs sm:text-sm text-muted flex items-start gap-3">
+                    <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <p>
+                        <strong>Важно о границах формата:</strong> поддерживающее консультирование направлено на поиск опоры и разбор жизненных ситуаций, оно не заменяет медицинскую, психотерапевтическую или психиатрическую помощь.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок «Образование и опыт» -->
+        <section id="about" class="py-16 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-gold">Фундамент и практика</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-graphite mt-2">
+                        Образование и опыт
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                    
+                    <!-- Факт 1 -->
+                    <div class="p-6 rounded-3xl bg-white border border-emeraldDeep/10 shadow-sm md:col-span-2 lg:col-span-2">
+                        <div class="w-10 h-10 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-graphite mb-2">Три высших образования и две магистратуры</h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            Адаптивная физическая культура (НГУ им. П. Ф. Лесгафта, диплом с отличием) и социальная работа (с правом на психологическое консультирование).
+                        </p>
+                    </div>
+
+                    <!-- Факт 2 -->
+                    <div class="p-6 rounded-3xl bg-white border border-emeraldDeep/10 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-graphite mb-2">Переподготовка в РАНХиГС</h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            Профессиональная переподготовка по направлению «Государственное и муниципальное управление».
+                        </p>
+                    </div>
+
+                    <!-- Факт 3 -->
+                    <div class="p-6 rounded-3xl bg-white border border-emeraldDeep/10 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-graphite mb-2">14 лет в педагогике</h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            Педагог в третьем поколении, высшая квалификационная категория и глубокое понимание работы с людьми.
+                        </p>
+                    </div>
+
+                    <!-- Факт 4 -->
+                    <div class="p-6 rounded-3xl bg-white border border-emeraldDeep/10 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-graphite mb-2">Управленческий опыт</h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            Заместитель директора школы по воспитательной работе — знаю систему и коллективные процессы изнутри.
+                        </p>
+                    </div>
+
+                    <!-- Факт 5 -->
+                    <div class="p-6 rounded-3xl bg-white border border-emeraldDeep/10 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-graphite mb-2">Спорт и общественные проекты</h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            Мастер спорта; победы на региональном уровне в организации школьных проектов и спортклубов; медиапроекты и социальные инициативы в Выборгском районе.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Акцентный блок «Вне работы и подход» -->
+        <section class="py-16 sm:py-24 bg-emeraldDeep text-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-12">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-gold">Подход и личное</span>
+                    <blockquote class="font-serif italic text-2xl sm:text-3xl lg:text-4xl font-medium leading-snug mt-4 text-cream">
+                        «Этот путь — про реальность. Про то, как не сломаться, говорить правду и оставаться человеком.»
+                    </blockquote>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-6 sm:p-8 rounded-3xl bg-white/5 border border-white/10">
+                        <h3 class="font-serif text-xl font-semibold text-goldLight mb-3">
+                            Спорт — норма жизни
+                        </h3>
+                        <p class="text-white/80 text-sm sm:text-base leading-relaxed">
+                            Я в спорте всю жизнь: движение для меня — не временный марафон, а естественный ритм, способ восстанавливать ясность головы и возвращать телу силу.
+                        </p>
+                    </div>
+
+                    <div class="p-6 sm:p-8 rounded-3xl bg-white/5 border border-white/10">
+                        <h3 class="font-serif text-xl font-semibold text-goldLight mb-3">
+                            Нейросети и анимация
+                        </h3>
+                        <p class="text-white/80 text-sm sm:text-base leading-relaxed">
+                            В свободное время создаю анимацию и короткие мультфильмы с помощью ИИ — люблю совмещать живой человеческий опыт, творчество и современные технологии.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок «Как проходит запись и встреча» -->
+        <section id="process" class="py-16 sm:py-24 bg-white border-b border-emeraldDeep/10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-gold">Просто и понятно</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-graphite mt-2">
+                        Как проходит запись и встреча
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Шаг 1 -->
+                    <div class="p-6 sm:p-7 rounded-3xl bg-cream border border-emeraldDeep/10">
+                        <span class="font-serif text-3xl font-semibold text-gold">01</span>
+                        <h3 class="font-serif text-xl font-semibold text-graphite mt-3 mb-2">
+                            Короткое сообщение
+                        </h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            Вы пишете в МАХ или ВКонтакте и коротко обозначаете запрос — поддерживающая консультация или тренировка.
+                        </p>
+                    </div>
+
+                    <!-- Шаг 2 -->
+                    <div class="p-6 sm:p-7 rounded-3xl bg-cream border border-emeraldDeep/10">
+                        <span class="font-serif text-3xl font-semibold text-gold">02</span>
+                        <h3 class="font-serif text-xl font-semibold text-graphite mt-3 mb-2">
+                            Удобное время и формат
+                        </h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            Мы согласуем день, время и удобную площадку для связи (или место, если договариваемся о тренировке в Выборге).
+                        </p>
+                    </div>
+
+                    <!-- Шаг 3 -->
+                    <div class="p-6 sm:p-7 rounded-3xl bg-cream border border-emeraldDeep/10">
+                        <span class="font-serif text-3xl font-semibold text-gold">03</span>
+                        <h3 class="font-serif text-xl font-semibold text-graphite mt-3 mb-2">
+                            Спокойная встреча
+                        </h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            Проводим встречу в бережной, конфиденциальной обстановке — с фокусом на ваш реальный запрос и посильные шаги.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок «Контакты» -->
+        <section id="contacts" class="py-16 sm:py-24">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <span class="text-xs font-semibold uppercase tracking-widest text-gold">Связь</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-graphite mt-2 mb-4">
+                    Готовы обсудить ваш запрос?
+                </h2>
+                <p class="text-base sm:text-lg text-muted mb-9 max-w-xl mx-auto">
+                    Напишите в удобный мессенджер — отвечу, как только освобожусь, и мы подберём комфортное время.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
+                    <a href="https://max.ru/u/f9LHodD0cOLuKzXqMiw74FDirnuK4N28sRbP9_f0IHB-dylyeFyWf_3kYOo"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-emeraldDeep text-white text-base font-medium hover:bg-emeraldDark transition-all shadow-md hover:shadow-lg">
+                        <span>Написать в МАХ</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </a>
+
+                    <a href="https://vk.ru/gamilovskayasvami"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-white text-emeraldDeep text-base font-medium border border-emeraldDeep/25 hover:border-emeraldDeep hover:bg-emeraldDeep/5 transition-all">
+                        <span>Страница ВКонтакте</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="py-8 border-t border-emeraldDeep/10 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-muted">
+            © 2026 Надежда Гамиловская · Выборг и онлайн
+        </div>
+    </footer>
+
+    <!-- Минимальный скрипт для мобильного меню и запасного блока фото -->
+    <script>
+        (function () {
+            try {
+                // Управление мобильным меню
+                const menuBtn = document.getElementById('mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+                const mobileLinks = document.querySelectorAll('.mobile-link');
+
+                if (menuBtn && mobileMenu) {
+                    menuBtn.addEventListener('click', function () {
+                        mobileMenu.classList.toggle('hidden');
+                    });
+
+                    mobileLinks.forEach(function (link) {
+                        link.addEventListener('click', function () {
+                            mobileMenu.classList.add('hidden');
+                        });
+                    });
+                }
+
+                // Показ монограммы «НГ», если файл photo.jpg ещё не загружен в папку
+                const portraitImg = document.getElementById('portrait-img');
+                const portraitFallback = document.getElementById('portrait-fallback');
+
+                if (portraitImg && portraitFallback) {
+                    portraitImg.addEventListener('error', function () {
+                        portraitImg.classList.add('hidden');
+                        portraitFallback.classList.remove('hidden');
+                    });
+                }
+            } catch (err) {
+                console.error('Ошибка инициализации интерфейса:', err);
+            }
+        })();
+    </script>
+</body>
+</html>
+```
